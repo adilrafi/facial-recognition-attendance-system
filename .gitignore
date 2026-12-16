@@ -223,3 +223,48 @@ __marimo__/
 # Local facial-recognition degradation datasets and inspection outputs
 methodology_preparation/05_image_degradation/pilot_output/
 methodology_preparation/05_image_degradation/full_output/
+
+
+# Local threshold calibration results and logs
+methodology_preparation/07_threshold_calibration/local_output/
+# Local attendance database and biometric demo data
+data/*.db
+data/*.db-*
+data/attendance_demo/
+data/temporary_uploads/
+
+# Additional local virtual environment
+.venv-attendance/
+
+# Local source-code backup
+backup_before_access_control/
+
+# Local dated source backups
+*.backup_*
+
+# Local face inspection images
+methodology_preparation/05_image_degradation/multiple_face_inspection/annotated_images/
+
+# Local functional test images
+methodology_preparation/06_pipeline_validation/test_images/
+
+
+# Additional Python virtual environments
+.venv*/
+venv*/
+
+# Environment variables and local secrets
+.env.*
+!.env.example
+
+# Downloaded face recognition model weights
+*.h5
+*.onnx
+*.pt
+*.pth
+*.keras
+*.tflite
+
+# Model and framework caches
+.weights/
+.deps/
