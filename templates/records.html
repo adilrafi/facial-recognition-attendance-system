@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <h1>Attendance Records</h1>
+
+        <p>
+            Administrator:
+            <strong>{{ session.get('admin_username') }}</strong>
+        </p>
+
+        {% if records %}
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in records %}
+                            <tr>
+                                <td>{{ record['student_id'] }}</td>
+                                <td>{{ record['student_name'] or 'Unknown' }}</td>
+                                <td>{{ record['attendance_date'] }}</td>
+                                <td>{{ record['attendance_time'] }}</td>
+                                <td>{{ record['verification_status'] }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+
+            <p>No attendance records are currently available.</p>
+
+        {% endif %}
+
+        <div class="menu">
+            <a href="{{ url_for('home') }}" class="menu-button">
+                Back to Home
+            </a>
+        </div>
+
+    </div>
+</body>
+</html>
