@@ -1,0 +1,105 @@
+INITIAL FACE VERIFICATION SMOKE TEST
+=============================================
+Date: 2026-11-16T18:59:20
+Framework: DeepFace 0.0.105
+Backend: ONNX Runtime
+Execution device: CPU
+Distance metric: cosine
+Alignment: enabled
+Normalisation: base
+Enforce detection: True
+Anti-spoofing: False
+Threshold: DeepFace default (preliminary test only)
+
+=============================================
+Pipeline A
+Detector: mtcnn
+Recognition model: Facenet512
+
+Comparison type: Genuine
+Image 1: Aaron_Peirsol_0001.jpg
+Image 2: Aaron_Peirsol_0002.jpg
+Status: SUCCESS
+Verified: True
+Distance: 0.225229
+Threshold: 0.3
+Confidence: 67.22
+Time (seconds): 1.63
+Facial areas: {'img1': {'x': 83, 'y': 71, 'w': 83, 'h': 111, 'left_eye': (146, 113), 'right_eye': (106, 114)}, 'img2': {'x': 74, 'y': 70, 'w': 91, 'h': 118, 'left_eye': (147, 115), 'right_eye': (105, 113)}}
+---------------------------------------------
+
+Comparison type: Impostor
+Image 1: Aaron_Peirsol_0001.jpg
+Image 2: Aaron_Sorkin_0001.jpg
+Status: SUCCESS
+Verified: False
+Distance: 0.991437
+Threshold: 0.3
+Confidence: 2.75
+Time (seconds): 0.34
+Facial areas: {'img1': {'x': 83, 'y': 71, 'w': 83, 'h': 111, 'left_eye': (146, 113), 'right_eye': (106, 114)}, 'img2': {'x': 68, 'y': 73, 'w': 91, 'h': 119, 'left_eye': (142, 111), 'right_eye': (101, 111)}}
+---------------------------------------------
+=============================================
+Pipeline B
+Detector: mtcnn
+Recognition model: VGG-Face
+
+Comparison type: Genuine
+Image 1: Aaron_Peirsol_0001.jpg
+Image 2: Aaron_Peirsol_0002.jpg
+Status: SUCCESS
+Verified: True
+Distance: 0.34041
+Threshold: 0.68
+Confidence: 87.44
+Time (seconds): 8.44
+Facial areas: {'img1': {'x': 83, 'y': 71, 'w': 83, 'h': 111, 'left_eye': (146, 113), 'right_eye': (106, 114)}, 'img2': {'x': 74, 'y': 70, 'w': 91, 'h': 118, 'left_eye': (147, 115), 'right_eye': (105, 113)}}
+---------------------------------------------
+
+Comparison type: Impostor
+Image 1: Aaron_Peirsol_0001.jpg
+Image 2: Aaron_Sorkin_0001.jpg
+Status: SUCCESS
+Verified: False
+Distance: 0.839651
+Threshold: 0.68
+Confidence: 5.62
+Time (seconds): 5.41
+Facial areas: {'img1': {'x': 83, 'y': 71, 'w': 83, 'h': 111, 'left_eye': (146, 113), 'right_eye': (106, 114)}, 'img2': {'x': 68, 'y': 73, 'w': 91, 'h': 119, 'left_eye': (142, 111), 'right_eye': (101, 111)}}
+---------------------------------------------
+=============================================
+Pipeline C
+Detector: yolov8n
+Recognition model: Facenet512
+
+Comparison type: Genuine
+Image 1: Aaron_Peirsol_0001.jpg
+Image 2: Aaron_Peirsol_0002.jpg
+Status: SUCCESS
+Verified: True
+Distance: 0.155073
+Threshold: 0.3
+Confidence: 84.13
+Time (seconds): 4.98
+Facial areas: {'img1': {'x': 82, 'y': 67, 'w': 86, 'h': 116, 'left_eye': (146, 114), 'right_eye': (105, 115)}, 'img2': {'x': 72, 'y': 65, 'w': 94, 'h': 126, 'left_eye': (146, 115), 'right_eye': (104, 114)}}
+---------------------------------------------
+
+Comparison type: Impostor
+Image 1: Aaron_Peirsol_0001.jpg
+Image 2: Aaron_Sorkin_0001.jpg
+Status: SUCCESS
+Verified: False
+Distance: 0.989003
+Threshold: 0.3
+Confidence: 2.78
+Time (seconds): 1.12
+Facial areas: {'img1': {'x': 82, 'y': 67, 'w': 86, 'h': 116, 'left_eye': (146, 114), 'right_eye': (105, 115)}, 'img2': {'x': 62, 'y': 63, 'w': 99, 'h': 137, 'left_eye': (145, 111), 'right_eye': (99, 112)}}
+---------------------------------------------
+
+Note on Preliminary Thresholds
+
+The thresholds recorded in this initial smoke test were the default thresholds provided by DeepFace and were used only to confirm that the three pipeline configurations could perform genuine and impostor comparisons.
+
+These values were not used for the final experimental evaluation. Separate cosine-distance thresholds were subsequently calibrated for each pipeline using the Development comparison set. The calibrated thresholds were then kept fixed during clean and degraded Test evaluation.
+
+The final threshold values are documented in the threshold calibration records.
