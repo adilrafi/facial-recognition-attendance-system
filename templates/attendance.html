@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <h1>Mark Student Attendance</h1>
+
+        <p>
+            Enter your Student ID and use your webcam
+            to capture a photograph for identity verification.
+        </p>
+
+        {% if message %}
+            <p class="error-message">{{ message }}</p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" id="attendanceForm">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="student_id">Student ID</label>
+
+            <input
+                type="text"
+                id="student_id"
+                name="student_id"
+                placeholder="e.g. STU006"
+                required
+            >
+
+            <h3>Webcam Verification</h3>
+
+            <p>
+                Start your camera, position your face clearly
+                and capture a photograph.
+            </p>
+
+            <video
+                id="camera"
+                autoplay
+                playsinline
+                style="display:none; width:100%; max-width:420px; border-radius:8px;"
+            ></video>
+
+            <canvas id="photoCanvas" style="display:none;"></canvas>
+
+            <input
+                type="file"
+                id="photo"
+                name="photo"
+                accept=".jpg,.jpeg,.png"
+                hidden
+            >
+
+            <div style="margin:15px 0;">
+
+                <button
+                    type="button"
+                    id="startCamera"
+                    class="menu-button"
+                >
+                    Start Camera
+                </button>
+
+                <button
+                    type="button"
+                    id="capturePhoto"
+                    class="menu-button"
+                    style="display:none;"
+                >
+                    Capture Photograph
+                </button>
+
+                <button
+                    type="button"
+                    id="stopCamera"
+                    class="menu-button"
+                    style="display:none;"
+                >
+                    Stop Camera
+                </button>
+
+            </div>
+
+            <p id="cameraMessage" aria-live="polite"></p>
+
+            <button
+                type="submit"
+                id="submitAttendance"
+                class="menu-button"
+                disabled
+            >
+                Verify and Mark Attendance
+            </button>
+
+        </form>
+
+        {% if result %}
+
+            <hr>
+
+            <h2>Verification Result</h2>
+
+            <p><strong>Student ID:</strong> {{ result.student_id }}</p>
+            <p><strong>Student Name:</strong> {{ result.student_name }}</p>
+
+            {% if result.status == "verified" %}
+
+                <p class="success-message">
+                    Identity verified. Attendance recorded successfully.
+                </p>
+
+            {% else %}
+
+                <p class="error-message">
+                    Verification unsuccessful. This attempt has been recorded
+                    with the status "manual_review". No human-review workflow
+                    is implemented in this prototype.
+                </p>
+
+            {% endif %}
+
+            <p>
+                <strong>Reason:</strong>
+                {{ result.reason.replace("_", " ")|title }}
+            </p>
+
+            {% if result.distance is not none %}
+
+                <p>
+                    <strong>Cosine Distance:</strong>
+                    {{ "%.4f"|format(result.distance) }}
+                </p>
+
+            {% else %}
+
+                <p><strong>Cosine Distance:</strong> Not available</p>
+
+            {% endif %}
+
+            <p>
+                <strong>Verification Threshold:</strong>
+                {{ "%.4f"|format(result.threshold) }}
+            </p>
+
+            <p>
+                <strong>Pipeline:</strong>
+                {{ result.pipeline or "Not available" }}
+            </p>
+
+            <p><strong>Date:</strong> {{ result.attendance_date }}</p>
+            <p><strong>Time:</strong> {{ result.attendance_time }}</p>
+
+        {% endif %}
+
+        <p><a href="/">Back to Home</a></p>
+
+    </div>
+
+    <script>
+
+        const camera = document.getElementById("camera");
+        const canvas = document.getElementById("photoCanvas");
+        const photoInput = document.getElementById("photo");
+
+        const startButton = document.getElementById("startCamera");
+        const captureButton = document.getElementById("capturePhoto");
+        const stopButton = document.getElementById("stopCamera");
+        const submitButton = document.getElementById("submitAttendance");
+
+        const cameraMessage = document.getElementById("cameraMessage");
+        const attendanceForm = document.getElementById("attendanceForm");
+        const studentIdInput = document.getElementById("student_id");
+
+        let cameraStream = null;
+
+        function clearCapturedPhoto() {
+            photoInput.value = "";
+            submitButton.disabled = true;
+            submitButton.textContent = "Verify and Mark Attendance";
+        }
+
+        function stopCameraStream() {
+
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+
+            camera.srcObject = null;
+        }
+
+        startButton.addEventListener("click", async function () {
+
+            clearCapturedPhoto();
+
+            try {
+
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: false
+                });
+
+                camera.srcObject = cameraStream;
+                camera.style.display = "block";
+
+                startButton.style.display = "none";
+                captureButton.style.display = "inline-block";
+                stopButton.style.display = "inline-block";
+
+                cameraMessage.textContent =
+                    "Camera is active. Position your face and capture a photograph.";
+
+            } catch (error) {
+
+                stopCameraStream();
+
+                startButton.style.display = "inline-block";
+                captureButton.style.display = "none";
+                stopButton.style.display = "none";
+
+                cameraMessage.textContent =
+                    "Unable to access the camera. Please check your browser permissions.";
+
+            }
+
+        });
+
+
+        captureButton.addEventListener("click", function () {
+
+            if (!camera.videoWidth || !camera.videoHeight) {
+
+                cameraMessage.textContent =
+                    "Camera is not ready. Please wait a moment and try again.";
+
+                return;
+
+            }
+
+            clearCapturedPhoto();
+
+            canvas.width = camera.videoWidth;
+            canvas.height = camera.videoHeight;
+
+            const context = canvas.getContext("2d");
+
+            context.drawImage(
+                camera,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            captureButton.disabled = true;
+
+            canvas.toBlob(function (blob) {
+
+                if (!blob) {
+
+                    cameraMessage.textContent =
+                        "Photograph capture failed. Please try again.";
+
+                    captureButton.disabled = false;
+                    return;
+
+                }
+
+                const capturedFile = new File(
+                    [blob],
+                    "webcam_capture.jpg",
+                    { type: "image/jpeg" }
+                );
+
+                const transfer = new DataTransfer();
+
+                transfer.items.add(capturedFile);
+
+                photoInput.files = transfer.files;
+
+                submitButton.disabled = false;
+                captureButton.disabled = false;
+
+                cameraMessage.textContent =
+                    "Photograph captured successfully. You can now submit it for verification.";
+
+            }, "image/jpeg", 0.90);
+
+        });
+
+
+        stopButton.addEventListener("click", function () {
+
+            stopCameraStream();
+
+            clearCapturedPhoto();
+
+            camera.style.display = "none";
+
+            startButton.style.display = "inline-block";
+            captureButton.style.display = "none";
+            stopButton.style.display = "none";
+
+            cameraMessage.textContent = "Camera stopped.";
+
+        });
+
+
+        studentIdInput.addEventListener("input", function () {
+
+            clearCapturedPhoto();
+
+            cameraMessage.textContent =
+                "Student ID changed. Please capture a new photograph.";
+
+        });
+
+
+        attendanceForm.addEventListener("submit", function (event) {
+
+            if (!photoInput.files.length) {
+
+                event.preventDefault();
+
+                cameraMessage.textContent =
+                    "Please capture a webcam photograph before submitting.";
+
+            } else {
+
+                submitButton.disabled = true;
+                submitButton.textContent = "Verifying...";
+
+            }
+
+        });
+
+
+        window.addEventListener("beforeunload", function () {
+
+            stopCameraStream();
+
+        });
+
+    </script>
+
+</body>
+</html>
