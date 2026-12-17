@@ -268,3 +268,6 @@ venv*/
 # Model and framework caches
 .weights/
 .deps/
+
+# Local multiple-face detector inspection results
+methodology_preparation/05_image_degradation/multiple_face_inspection/detection_results.csv
