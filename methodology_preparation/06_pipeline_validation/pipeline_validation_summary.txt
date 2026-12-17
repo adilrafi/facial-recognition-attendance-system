@@ -1,0 +1,126 @@
+﻿PIPELINE FUNCTIONAL VALIDATION SUMMARY
+======================================
+
+Validation date: 5 December 2026
+Project: Web-Based Facial Recognition System for Student Attendance Management
+
+1. PURPOSE
+----------
+This validation checked whether the three configured face-verification
+pipelines could perform basic face detection and embedding extraction,
+and whether expected error conditions were handled correctly.
+
+This was a functional validation exercise. It was not a full accuracy,
+robustness, or performance evaluation.
+
+
+2. SOFTWARE ENVIRONMENT
+-----------------------
+Operating system: Windows
+Python version: 3.12.15
+DeepFace version: 0.0.105
+Inference backend: ONNX Runtime
+Execution environment: .venv-deepface
+
+The existing project virtual environment was kept separate and unchanged.
+
+
+3. PIPELINE CONFIGURATIONS
+--------------------------
+Pipeline A:
+    Detector: MTCNN
+    Recognition model: Facenet512
+
+Pipeline B:
+    Detector: MTCNN
+    Recognition model: VGG-Face
+
+Pipeline C:
+    Detector: YOLOv8n
+    Recognition model: Facenet512
+
+
+4. TEST IMAGES
+--------------
+Three controlled test images were prepared locally:
+
+    no_face_crop.png
+        A cropped image containing no detectable face.
+
+    two_faces.png
+        An image containing two side-by-side face photographs.
+
+    invalid_image.jpg
+        A text file with a JPEG file extension, used to test
+        invalid-image handling.
+
+The original LFW dataset images were not modified.
+
+
+5. FUNCTIONAL TEST RESULTS
+--------------------------
+Each pipeline was tested against the following scenarios:
+
+    Test 1: Single-face image
+        Expected: Successful embedding extraction.
+        Result: PASS
+
+    Test 2: Image with no detectable face
+        Expected: FaceNotDetectedError.
+        Result: PASS
+
+    Test 3: Image containing multiple faces
+        Expected: MultipleFacesDetectedError.
+        Result: PASS
+
+    Test 4: Invalid image file
+        Expected: FacePipelineError.
+        Result: PASS
+
+
+6. EMBEDDING VALIDATION
+-----------------------
+Successful embedding extraction was also checked for the expected
+embedding dimensions and finite numerical values.
+
+    Pipeline A: 512 dimensions
+    Pipeline B: 4096 dimensions
+    Pipeline C: 512 dimensions
+
+Additional direct validation checks covered incorrect dimensions,
+empty embeddings, non-numerical values, NaN and infinity values.
+
+
+7. OVERALL RESULT
+-----------------
+The comprehensive functional regression test completed successfully:
+
+    Total tests: 12
+    Passed: 12
+    Failed: 0
+
+All three pipeline configurations passed the tested functional scenarios.
+
+
+8. LIMITATIONS
+--------------
+These tests establish basic functional operation and error handling
+only. They do not establish comparative recognition accuracy,
+robustness under image degradation, false acceptance rates, false
+rejection rates, processing speed, or overall suitability for
+attendance management.
+
+Those questions require the planned systematic evaluation using
+the prepared development and test datasets and the defined
+experimental conditions.
+
+
+9. EVIDENCE LOCATION
+--------------------
+Shared pipeline module:
+    src/models/face_pipeline.py
+
+Controlled test images:
+    methodology_preparation/06_pipeline_validation/test_images/
+
+This summary records the functional validation completed to date.
