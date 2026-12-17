@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Register New Student</h1>
+
+        <p>
+            Enter the student's details and upload a facial photograph
+            to create a registration record.
+        </p>
+
+        {% if message %}
+            <p class="{{ 'success-message' if success else 'error-message' }}">
+                {{ message }}
+            </p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="student_id">Student ID</label>
+            <input
+                type="text"
+                id="student_id"
+                name="student_id"
+                placeholder="e.g. STU006"
+                required
+            >
+
+            <label for="student_name">Student Name</label>
+            <input
+                type="text"
+                id="student_name"
+                name="student_name"
+                placeholder="Enter student name"
+                required
+            >
+
+            <label for="photo">Registration Photograph</label>
+            <input
+                type="file"
+                id="photo"
+                name="photo"
+                accept=".jpg,.jpeg,.png"
+                required
+            >
+
+            <button type="submit" class="menu-button">
+                Register Student
+            </button>
+
+        </form>
+
+        <p><a href="/">Back to Home</a></p>
+    </div>
+</body>
+</html>
