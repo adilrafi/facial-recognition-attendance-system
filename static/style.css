@@ -1,0 +1,308 @@
+
+/* =========================================
+   FACIAL RECOGNITION ATTENDANCE SYSTEM
+   Modern Blue, Teal and Purple Theme
+   ========================================= */
+
+/* Theme colours */
+:root {
+    --primary: #243b75;
+    --primary-light: #4263a8;
+    --secondary: #16a6a1;
+    --secondary-dark: #108681;
+    --accent: #8b5cf6;
+
+    --background: #f0f3fa;
+    --surface: #ffffff;
+    --text: #30384b;
+    --muted: #68738a;
+
+    --success: #187a39;
+    --success-bg: #e8f7ed;
+    --error: #b42318;
+    --error-bg: #fff0ef;
+
+    --border: #dce2ee;
+    --shadow: 0 8px 28px rgba(36, 59, 117, 0.10);
+}
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #edf2ff 0%, #f5efff 50%, #e8f8f7 100%);
+    margin: 0;
+    padding: 25px 15px;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Main content container */
+.container {
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 40px;
+    background-color: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+/* Headings and paragraphs */
+h1 {
+    color: var(--primary);
+    font-size: 30px;
+    margin-top: 0;
+    margin-bottom: 22px;
+    font-weight: 700;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    margin: 14px auto 0;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--secondary), var(--accent));
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.description {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+/* Homepage navigation */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 340px;
+    margin: 25px auto;
+}
+
+.menu-button {
+    display: block;
+    padding: 15px 22px;
+    background: linear-gradient(110deg, var(--primary), var(--primary-light));
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 10px rgba(36, 59, 117, 0.18);
+}
+
+.menu-button:hover {
+    background: linear-gradient(110deg, var(--secondary-dark), var(--secondary));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(22, 166, 161, 0.22);
+}
+
+/* General notice */
+.notice {
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Forms */
+form {
+    max-width: 440px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="file"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: #f8faff;
+    color: var(--text);
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="file"] {
+    cursor: pointer;
+}
+
+/* Buttons */
+button,
+form button {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(110deg, var(--secondary-dark), var(--secondary));
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 10px rgba(22, 166, 161, 0.18);
+}
+
+button:hover:not(:disabled),
+form button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(22, 166, 161, 0.25);
+}
+
+button:disabled {
+    background: #aab4c5;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Keyboard accessibility */
+.menu-button:focus-visible,
+form button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #4a90e2;
+    outline-offset: 3px;
+}
+
+input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.12);
+}
+
+/* Success and error messages */
+.success-message {
+    padding: 13px 16px;
+    color: var(--success);
+    background-color: var(--success-bg);
+    border: 1px solid #b8e6c6;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.error-message {
+    padding: 13px 16px;
+    color: var(--error);
+    background-color: var(--error-bg);
+    border: 1px solid #f5c2be;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Attendance records table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+th {
+    background: linear-gradient(110deg, var(--primary), var(--primary-light));
+    color: white;
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f5f8ff;
+}
+
+tbody tr:hover {
+    background-color: #e9f7f6;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td:last-child {
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        margin: 15px auto;
+        padding: 25px 18px;
+        border-radius: 13px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .menu {
+        max-width: 100%;
+    }
+
+    form {
+        max-width: 100%;
+    }
+
+    th,
+    td {
+        padding: 10px 9px;
+        font-size: 13px;
+    }
+}
+
+/* Gradient page header */
+h1 {
+    background: linear-gradient(110deg, #243b75, #4263a8, #16a6a1);
+    color: white;
+    padding: 22px 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(36, 59, 117, 0.18);
+}
+
+/* Remove the previous heading underline */
+h1::after {
+    display: none;
+}
