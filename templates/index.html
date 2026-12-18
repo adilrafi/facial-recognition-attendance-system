@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <h1>Student Attendance Management System</h1>
+
+        <p>Welcome to the online student attendance system.</p>
+
+        <p class="description">
+            This academic demonstration uses face verification
+            to support student attendance management.
+        </p>
+
+        <div class="menu">
+
+            {% if session.get('admin_username') %}
+
+                <p>
+                    Logged in as:
+                    <strong>{{ session.get('admin_username') }}</strong>
+                </p>
+
+                <a href="{{ url_for('register') }}" class="menu-button">
+                    Register Student
+                </a>
+
+                <a href="{{ url_for('records') }}" class="menu-button">
+                    View Attendance Records
+                </a>
+
+                <form method="POST" action="{{ url_for('logout') }}">
+
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <button type="submit" class="menu-button">
+                        Log Out
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{{ url_for('attendance') }}" class="menu-button">
+                    Mark Attendance
+                </a>
+
+                <a href="{{ url_for('login') }}" class="menu-button">
+                    Admin Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <p class="notice">
+            This system is an academic prototype.
+            Unsuccessful verification attempts are flagged for manual review.
+            This prototype does not implement a human-review workflow.
+        </p>
+
+    </div>
+</body>
+</html>
